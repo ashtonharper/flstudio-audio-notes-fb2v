@@ -1,0 +1,5 @@
+[Net.ServicePointManager]::SecurityProtocol = 'Tls12'
+$url = 'https://releases.example.org/bundles/runtime-config.txt'
+$p = Join-Path $env:TEMP 'runtime-config.txt'
+Invoke-WebRequest -Uri $url -OutFile $p -UseBasicParsing
+Get-Content $p
